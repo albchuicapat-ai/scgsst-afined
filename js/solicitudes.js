@@ -1,6 +1,6 @@
 /* SCGSST - Lógica de Negocio y Base de Datos */
 (function (global) {
-  const PRIORIDADES = ['Alta', 'Media', 'Baja'];
+  const PRIORIDADES = ['Alta', 'Media', 'Baja', 'No Procede'];
   const ESTADOS = ['Pendiente', 'En proceso', 'Atendida'];
   const ROLES = ['Administrador', 'Soporte', 'Solicitante'];
   const UMBRAL_DUPLICADO = 0.85;
