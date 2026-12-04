@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pruebas del Sprint 2 — SCGSST (Grupo 7)</title>
+<style>
+  :root{--navy:#1F3864;--blue:#1D5FD0;--bg:#F4F6FA;--ink:#14243A;--mut:#5B6B80;--ok:#2E7D32;--okbg:#E4F3E6;--ko:#C0392B;--kobg:#FBE7E4;--amber:#F5A524}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Calibri,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{background:var(--navy);color:#fff;padding:28px 40px}
+  header h1{margin:0 0 6px;font-size:28px}
+  header p{margin:0;color:#C9D6EA}
+  main{max-width:1100px;margin:0 auto;padding:28px 24px 48px}
+  .resumen{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:24px}
+  .tarjeta{background:#fff;border:1px solid #D5DCE8;border-radius:14px;padding:16px 22px}
+  .tarjeta b{display:block;font-size:34px;line-height:1.1}
+  .tarjeta span{color:var(--mut)}
+  button{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:12px 22px;font-size:16px;font-weight:700;cursor:pointer}
+  button:hover{background:var(--navy)}
+  h2{color:var(--navy);margin:28px 0 10px}
+  table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #D5DCE8;border-radius:12px;overflow:hidden}
+  th{background:var(--navy);color:#fff;text-align:left;padding:10px 12px;font-size:14px}
+  td{padding:10px 12px;border-top:1px solid #E3E8F1;vertical-align:top;font-size:15px}
+  td:first-child{white-space:nowrap}
+  td:nth-child(3){min-width:220px}
+  .badge{display:inline-block;padding:3px 12px;border-radius:999px;font-weight:700;font-size:13px}
+  .pass{background:var(--okbg);color:var(--ok)} .fail{background:var(--kobg);color:var(--ko)}
+  code{font-family:Consolas,monospace;font-size:13px;color:var(--mut)}
+  footer{color:var(--mut);font-size:13px;margin-top:24px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Pruebas del Sprint 2 — SCGSST</h1>
+  <p>Grupo 7 · Ingeniería de Software · 5 pruebas unitarias y 5 pruebas integradas sobre la lógica del sistema (js/solicitudes.js)</p>
+</header>
+<main>
+  <div class="resumen">
+    <div class="tarjeta"><b id="total">–</b><span>pruebas</span></div>
+    <div class="tarjeta"><b id="pasan" style="color:var(--ok)">–</b><span>aprobadas (Pass)</span></div>
+    <div class="tarjeta"><b id="fallan" style="color:var(--ko)">–</b><span>fallidas (Fail)</span></div>
+    <button id="ejecutar">Ejecutar pruebas</button>
+  </div>
+  <h2>Pruebas unitarias</h2>
+  <table><thead><tr><th>Caso</th><th>Historia</th><th>Qué verifica</th><th>Resultado esperado</th><th>Resultado obtenido</th><th>Estado</th></tr></thead><tbody id="Unitaria"></tbody></table>
+  <h2>Pruebas integradas</h2>
+  <table><thead><tr><th>Caso</th><th>Historia</th><th>Qué verifica</th><th>Resultado esperado</th><th>Resultado obtenido</th><th>Estado</th></tr></thead><tbody id="Integrada"></tbody></table>
+  <footer>Para recargar los resultados presiona "Ejecutar pruebas".</footer>
+</main>
+<script src="../js/solicitudes.js"></script>
+<script src="pruebas.js"></script>
+<script>
+  function pintar(){
+    const r = Pruebas.ejecutar();
+    ['Unitaria','Integrada'].forEach(t => {
+      document.getElementById(t).innerHTML = r.filter(x => x.tipo === t).map(x =>
+        `<tr><td><b>${x.id}</b></td><td>${x.hu}</td><td>${x.nombre}</td>
+         <td><code>${x.esperado}</code></td><td><code>${x.ok ? x.obtenido : x.error}</code></td>
+         <td><span class="badge ${x.ok ? 'pass' : 'fail'}">${x.ok ? 'Pass' : 'Fail'}</span></td></tr>`).join('');
+    });
+    const ok = r.filter(x => x.ok).length;
+    document.getElementById('total').textContent = r.length;
+    document.getElementById('pasan').textContent = ok;
+    document.getElementById('fallan').textContent = r.length - ok;
+  }
+  document.getElementById('ejecutar').addEventListener('click', pintar);
+  pintar();
+</script>
+</body>
+</html>
