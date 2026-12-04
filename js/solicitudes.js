@@ -237,7 +237,24 @@
       }
       return r;
     }
+    esAltaPrioridad(codigo) {
+      const s = this.obtener(codigo);
+      return Boolean(s && s.prioridad === 'Alta');
+    }
 
+    altasPrioridades() {
+      return this.listar({ soloAlta: true });
+    }
+
+    solicitudesOrdenadas() {
+      return this.listar();
+    }
+
+    historialUsuario(usuario) {
+      return [...this.solicitudes.values()]
+        .filter((s) => s.usuario === usuario)
+        .sort((a, b) => b.fechaRecepcion - a.fechaRecepcion);
+    }
     historialAtendidas() {
       return [...this.solicitudes.values()].filter((s) => s.estado === 'Atendida')
         .sort((a, b) => (b.fechaAtencion || 0) - (a.fechaAtencion || 0));
