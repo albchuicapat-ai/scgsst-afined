@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SCGSST — Sistema Centralizado de Gestión de Solicitudes de Soporte Técnico</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<section id="login">
+  <div class="login-izq">
+    <div style="font-size:64px">🎧</div>
+    <h1>SCGSST</h1>
+    <p>Sistema Centralizado de Gestión de Solicitudes de Soporte Técnico</p>
+    <p style="margin-top:28px;font-size:16px">Tu solicitud, nuestro compromiso</p>
+  </div>
+  <div class="login-der">
+    <form class="login-caja" id="formLogin" autocomplete="off">
+      <h2>Iniciar sesión</h2>
+      <label for="usuario">Usuario</label>
+      <input id="usuario" name="usuario" type="text" placeholder="Ingrese su usuario" required>
+      <label for="clave">Contraseña</label>
+      <div class="clave-caja">
+        <input id="clave" name="clave" type="password" placeholder="Ingrese su contraseña" required>
+        <button type="button" id="verClave" title="Mostrar u ocultar contraseña">👁</button>
+      </div>
+      <div id="errorLogin" class="error oculto"></div>
+      <button class="btn full" type="submit">Ingresar</button>
+   </form>
+  </div>
+</section>
+
+<div id="app" class="oculto">
+  <aside>
+    <div class="logo">🎧 SCGSST</div>
+    <nav id="menu"></nav>
+    <div class="sesion">
+      <b id="sNombre"></b><br>
+      <span id="sRol"></span>
+      <button class="btn sec" id="salir">Cerrar sesión</button>
+    </div>
+  </aside>
+  <main id="vista"></main>
+</div>
+
+<div id="modal" class="modal oculto"></div>
+
+<!-- Librería SheetJS para lectura/escritura de archivos Excel (.xlsx) -->
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="js/solicitudes.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
