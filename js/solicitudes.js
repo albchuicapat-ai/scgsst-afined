@@ -1,7 +1,7 @@
 /* SCGSST - Lógica de Negocio y Base de Datos */
 (function (global) {
-  const PRIORIDADES = ['Alta', 'Media', 'Baja', 'No Procede'];
-  const ESTADOS = ['Pendiente', 'En proceso', 'Atendida'];
+  const PRIORIDADES = ['Alta', 'Media', 'Baja',];
+  const ESTADOS = ['Pendiente', 'En proceso', 'Atendida', 'No Procede'];
   const ROLES = ['Administrador', 'Soporte', 'Solicitante'];
   const UMBRAL_DUPLICADO = 0.85;
   const CLAVE = 'scgsst_datos_v2';
